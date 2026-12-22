@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>PPT Collector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">📄</div>
+    <div class="title">
+      <h1>PPT Collector</h1>
+      <span>抓取网页 PPT/PDF → GitHub</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="capture">抓取</button>
+    <button class="tab" data-tab="config">配置</button>
+  </div>
+
+  <!-- 抓取面板 -->
+  <div class="panel" id="panel-capture">
+    <button id="scanBtn" class="btn primary">
+      <span class="btn-icon">🔍</span> 扫描当前页面资源
+    </button>
+    <div id="status" class="status"></div>
+
+    <div class="result-head">
+      <span>发现的资源 <b id="count">0</b></span>
+      <span class="hint">按置信度排序</span>
+    </div>
+    <div id="results" class="results">
+      <div class="empty">点击上方按钮开始扫描</div>
+    </div>
+
+    <div class="action-row" id="actionRow" style="display:none">
+      <button id="downloadBtn" class="btn success">⬇ 下载选中文件</button>
+      <button id="uploadBtn" class="btn github">⬆ 下载并上传 GitHub</button>
+    </div>
+    <div id="progress" class="progress" style="display:none"></div>
+  </div>
+
+  <!-- 配置面板 -->
+  <div class="panel" id="panel-config" style="display:none">
+    <div class="field">
+      <label>GitHub Token <span class="req">*</span></label>
+      <input type="password" id="cfgToken" placeholder="ghp_xxxxxxxxxxxx">
+      <small>需要 repo 权限的 Personal Access Token（fine-grained 也可）</small>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>用户名 / Owner <span class="req">*</span></label>
+        <input type="text" id="cfgOwner" placeholder="your-username">
+      </div>
+      <div class="field">
+        <label>仓库名 <span class="req">*</span></label>
+        <input type="text" id="cfgRepo" placeholder="ppt-collector">
+      </div>
+    </div>
+    <div class="field">
+      <label>分支</label>
+      <input type="text" id="cfgBranch" placeholder="main（留空默认 main）">
+    </div>
+    <div class="field">
+      <label>保存路径前缀</label>
+      <input type="text" id="cfgPath" placeholder="ppts/（留空存根目录）">
+    </div>
+    <button id="saveBtn" class="btn primary full">💾 保存配置</button>
+    <div id="cfgStatus" class="status"></div>
+
+    <div class="token-guide">
+      <b>如何获取 Token：</b>
+      <ol>
+        <li>打开 github.com → Settings → Developer settings</li>
+        <li>Personal access tokens → Tokens (classic)</li>
+        <li>Generate new token，勾选 <code>repo</code> 权限</li>
+        <li>复制生成的 token 填到上面</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="footer">v1.0 · 支持泛微 / 学习通 / WPS / 通用直链</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
